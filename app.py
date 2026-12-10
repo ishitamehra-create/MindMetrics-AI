@@ -1060,119 +1060,7 @@ def render_local_explanation(assets: dict, input_df: pd.DataFrame, predicted_cod
             st.warning("The prediction was generated, but SHAP could not be displayed. See outputs/app_errors.log.")
 
 
-
-
-def render_entry_page() -> None:
-    """Show a branded animated welcome screen before opening the dashboard."""
-    st.markdown(
-        """
-        <style>
-        [data-testid="stAppViewContainer"] {
-            background: radial-gradient(circle at 50% 35%, #1d3765 0%, #101d3b 48%, #070d1d 100%);
-        }
-        [data-testid="stHeader"], [data-testid="stSidebar"], #MainMenu, footer {
-            visibility: hidden;
-        }
-        .block-container {
-            max-width: 1050px !important;
-            padding-top: 7vh !important;
-            padding-bottom: 2rem !important;
-        }
-        .mm-entry-kicker {
-            text-align:center; color:#9db8e8; letter-spacing:.24em;
-            text-transform:uppercase; font-size:.72rem; font-weight:700;
-            animation:mmFade .9s ease both;
-        }
-        .mm-entry-title {
-            text-align:center; color:#fff; font-size:clamp(2.5rem,6vw,4.7rem);
-            line-height:1.04; font-weight:900; letter-spacing:-.055em;
-            margin:.45rem 0 .65rem; animation:mmReveal 1.25s .25s ease both;
-            text-shadow:0 0 30px rgba(70,153,255,.2);
-        }
-        .mm-entry-title span {
-            background:linear-gradient(90deg,#39c9f2,#8c75ff);
-            -webkit-background-clip:text; background-clip:text; color:transparent;
-        }
-        .mm-entry-subtitle {
-            text-align:center; color:#c1d0eb; font-size:1.05rem;
-            letter-spacing:.035em; animation:mmFade 1.2s .55s ease both;
-        }
-        .mm-entry-rule {
-            width:110px; height:3px; border-radius:8px; margin:1.4rem auto;
-            background:linear-gradient(90deg,#28c6ee,#8a62f5);
-            box-shadow:0 0 20px rgba(68,164,255,.55);
-            animation:mmRule 1.2s .6s ease both;
-        }
-        .mm-entry-card {
-            max-width:760px; margin:2.2rem auto 0; padding:1.5rem 1.8rem;
-            border:1px solid rgba(174,202,255,.2); border-radius:22px;
-            background:linear-gradient(120deg,rgba(221,237,255,.10),rgba(176,158,255,.09));
-            box-shadow:0 18px 55px rgba(0,0,0,.22);
-            text-align:center; animation:mmFade 1.1s .8s ease both;
-        }
-        .mm-entry-card h2 { color:#fff !important; font-size:1.55rem; margin:.1rem 0 .55rem; }
-        .mm-entry-card p { color:#c5d4ef !important; margin:.25rem 0; }
-        .mm-entry-foot { color:#8fa5cb; font-size:.76rem; text-align:center; margin-top:1.25rem; }
-        @keyframes mmFade { from {opacity:0} to {opacity:1} }
-        @keyframes mmReveal {
-            0% {opacity:0; transform:translateY(18px) scale(.96); filter:blur(8px)}
-            100% {opacity:1; transform:translateY(0) scale(1); filter:blur(0)}
-        }
-        @keyframes mmRule { from {width:0;opacity:0} to {width:110px;opacity:1} }
-        div.stButton > button {
-            display:block; margin:1.1rem auto 0; min-width:210px; min-height:3rem;
-            border:0; border-radius:12px; color:#fff;
-            background:linear-gradient(100deg,#287fdf,#7257df);
-            font-weight:800; box-shadow:0 8px 24px rgba(54,110,220,.32);
-        }
-        div.stButton > button:hover { color:#fff; border:0; transform:translateY(-2px); }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.markdown('<div class="mm-entry-kicker">An explainable artificial intelligence experience</div>', unsafe_allow_html=True)
-    st.markdown('<div class="mm-entry-title">MindMetrics <span>AI</span></div>', unsafe_allow_html=True)
-
-    left_logo_space, logo_col, right_logo_space = st.columns([1, 1, 1])
-    with logo_col:
-        if LOGO_PATH.is_file():
-            st.image(str(LOGO_PATH), width=138)
-        else:
-            st.markdown(
-                '<div style="text-align:center;font-size:5rem;line-height:1.2;">🧠</div>',
-                unsafe_allow_html=True,
-            )
-
-    st.markdown(
-        '<div class="mm-entry-subtitle">Understand. Analyze. Discover.</div>'
-        '<div class="mm-entry-rule"></div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="mm-entry-card">'
-        '<h2>Understand student stress through data.</h2>'
-        '<p>Explore dataset-defined stress categories, machine-learning performance, '
-        'student predictions and explainable AI insights.</p>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-
-    if st.button("Enter MindMetrics AI  →", type="primary", use_container_width=False):
-        st.session_state["mm_entered_dashboard"] = True
-        st.rerun()
-
-    st.markdown(
-        '<div class="mm-entry-foot">EDUCATIONAL PROTOTYPE · NOT A MEDICAL OR PSYCHOLOGICAL DIAGNOSIS</div>',
-        unsafe_allow_html=True,
-    )
-
-
 def main() -> None:
-    if not st.session_state.get("mm_entered_dashboard", False):
-        render_entry_page()
-        st.stop()
-
     render_branding()
     st.markdown(
         '<div class="mm-section-note">Explore model performance, update dataset-coded inputs, and inspect the explanation for each prediction.</div>',
@@ -1181,11 +1069,11 @@ def main() -> None:
 
     try:
         assets = load_verified_artifacts(cache_fingerprint())
+
     except Exception as exc:
+        
         log_internal_error(exc)
-        st.error(
-            "MindMetrics AI could not verify its saved project files. Check outputs/app_errors.log for local diagnostic details."
-        )
+        st.exception(exc)
         st.stop()
 
     st.markdown('<div id="overview"></div>', unsafe_allow_html=True)
