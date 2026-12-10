@@ -42,7 +42,7 @@
   "test_data_used_for_metrics_or_selection_by_this_script": false,
   "test_data_used_for_posthoc_explanations": true,
   "artifact_sha256": {
-    "shap_global_importance.csv": "6b03799268450fa1d1b8cf8927f5d7a297678ef5d44a4510e9ee6aab5ddd677f",
+    "shap_global_importance.csv": "998b295634fff47d1ec61eaf79668f445c9585441552340cadc2924acdaba068",
     "shap_global_bar.png": "09bb03ed9f5559e603adcb347fb0092cc50c739b9f64018af8096adf2b31c196",
     "shap_summary_low.png": "d0ea9282c1114176a4fb131165da4408946bfdd1ccb01b1c41fb35ec79cb28ea",
     "shap_summary_medium.png": "0f6bec7cd31f71990ac80795e0ef75a46987a384bcdb1da2a4a6f7674ab909d6",
