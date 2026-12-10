@@ -1,0 +1,38 @@
+MINDMETRICS AI - DATA QUALITY REPORT
+=============================================
+Dataset shape: (1100, 21)
+Input features: 20
+Target column: stress_level
+Duplicate rows: 0
+Total missing cells: 0
+Class imbalance ratio (max/min): 1.042
+
+TARGET DISTRIBUTION
+-------------------------
+ stress_code stress_label  student_records  percentage
+           0          Low              373       33.91
+           1       Medium              358       32.55
+           2         High              369       33.55
+
+RANGE VALIDATION
+-------------------------
+No expected-range violations found.
+
+POTENTIAL LEAKAGE / HIGH-CORRELATION FLAGS
+------------------------------------------
+No features were flagged by these screening rules.
+
+Constant features: []
+Undefined target correlations: []
+
+IMPORTANT NOTES
+-------------------------
+Correlation flags require manual investigation.
+No rows or features are automatically removed by this script.
+EDA results are exploratory and are not model performance results.
+Do not use full-dataset correlations to select model features.
+Use stratified splitting and training-fitted pipelines during modelling.
+Consider macro-F1 alongside accuracy for model comparison.
+
+Target label source:
+https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1886274/full

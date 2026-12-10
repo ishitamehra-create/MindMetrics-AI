@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "source_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "cleaned_row_count": 1100,
+  "target": "stress_level",
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified": true,
+  "duplicate_policy": "remove_exact_duplicate_rows_before_split",
+  "scikit_learn_version": "1.9.1",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a"
+}

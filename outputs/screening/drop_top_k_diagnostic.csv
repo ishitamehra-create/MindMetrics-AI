@@ -1,0 +1,6 @@
+diagnostic,removed_features,macro_f1_mean,macro_f1_std,change_vs_reference
+full_feature_reference,None,0.8773944846280258,0.02807959375368192,0.0
+drop_top_1,blood_pressure,0.8750018385781904,0.02900710203590827,-0.0023926460498354674
+drop_top_3,"blood_pressure, bullying, future_career_concerns",0.8738926384081488,0.03025531921938622,-0.003501846219877036
+drop_top_5,"blood_pressure, bullying, future_career_concerns, sleep_quality, anxiety_level",0.8715828657418289,0.027331563144792667,-0.0058116188861969675
+drop_all_flagged,"blood_pressure, bullying, future_career_concerns, sleep_quality, anxiety_level, depression, self_esteem",0.8656119074338438,0.0250585055139164,-0.011782577194182076

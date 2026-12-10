@@ -1,0 +1,105 @@
+{
+  "protocol_version": "mindmetrics-model-comparison-v2-2026-10-24",
+  "protocol_sha256": "e65da6e57e08c4863fe547bb6a6a957afe66dfd285564f97759b52323b3f4616",
+  "protocol_config": {
+    "protocol_version": "mindmetrics-model-comparison-v2-2026-10-24",
+    "model_config": {
+      "Logistic Regression": {
+        "estimator": "StandardScaler + LogisticRegression",
+        "max_iter": 5000,
+        "solver": "lbfgs"
+      },
+      "Gaussian Naive Bayes": {
+        "estimator": "StandardScaler + GaussianNB",
+        "var_smoothing": 1e-09
+      },
+      "SVC": {
+        "estimator": "StandardScaler + SVC",
+        "kernel": "rbf",
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      "MLP Neural Network": {
+        "estimator": "StandardScaler + MLPClassifier",
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "activation": "relu",
+        "solver": "adam",
+        "max_iter": 800,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "n_iter_no_change": 25,
+        "random_state": 42
+      }
+    },
+    "simplicity_order": {
+      "Logistic Regression": 1,
+      "Gaussian Naive Bayes": 2,
+      "SVC": 3,
+      "MLP Neural Network": 4
+    },
+    "cv": {
+      "type": "RepeatedStratifiedKFold",
+      "n_splits": 5,
+      "n_repeats": 5,
+      "random_state": 42
+    },
+    "scoring": [
+      "accuracy",
+      "macro precision",
+      "macro recall",
+      "macro F1",
+      "per-class recall"
+    ],
+    "selection_rule": "simplest model within one approximate SE of highest mean macro-F1",
+    "mlp_seed_sensitivity_seeds": [
+      7,
+      21,
+      42,
+      84,
+      126
+    ],
+    "test_size": 0.2
+  },
+  "scikit_learn_version": "1.9.1",
+  "source_dataset_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a",
+  "training_rows": 880,
+  "reserved_test_rows": null,
+  "cv_type": "RepeatedStratifiedKFold",
+  "n_splits": 5,
+  "n_repeats": 5,
+  "baseline_macro_f1_mean": 0.1690683976439476,
+  "highest_mean_model": "Logistic Regression",
+  "highest_mean_macro_f1": 0.881995880708117,
+  "highest_mean_macro_f1_std_across_folds": 0.020943819854117498,
+  "approximate_one_se": 0.0041887639708235,
+  "one_se_cutoff": 0.8778071167372935,
+  "selection_rule": "Choose the simplest eligible model within one approximate SE of the highest mean CV macro-F1.",
+  "selected_model": "Logistic Regression",
+  "convergence_warning_counts": {
+    "Logistic Regression": 0,
+    "Gaussian Naive Bayes": 0,
+    "SVC": 0,
+    "MLP Neural Network": 0
+  },
+  "candidate_hyperparameters_tuned": false,
+  "mlp_seed_sensitivity_seeds": [
+    7,
+    21,
+    42,
+    84,
+    126
+  ],
+  "mlp_seed_sensitivity_f1_min": 0.8638711825693035,
+  "mlp_seed_sensitivity_f1_max": 0.8760220190245974,
+  "mlp_seed_sensitivity_f1_range": 0.012150836455293912,
+  "test_set_used_for_performance_scoring": false,
+  "note_on_uncertainty": "Fold scores are correlated under repeated CV; the one-SE value is a pragmatic selection heuristic, not a formal confidence interval.",
+  "model_artifact_sha256": "b544c68756ac885270d17df8155bd3d4cd33052be6324820d4984d2b69e33fca",
+  "provenance_sealed_at_utc": "2026-10-24T04:56:06.304505+00:00",
+  "artifact_hash_note": "This fitted artifact hash was attached after the final evaluation run; the CV selection and protocol were not changed."
+}

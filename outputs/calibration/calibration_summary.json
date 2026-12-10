@@ -1,0 +1,166 @@
+{
+  "selected_model": "Logistic Regression",
+  "protocol_sha256": "e65da6e57e08c4863fe547bb6a6a957afe66dfd285564f97759b52323b3f4616",
+  "protocol_config": {
+    "protocol_version": "mindmetrics-model-comparison-v2-2026-10-24",
+    "model_config": {
+      "Logistic Regression": {
+        "estimator": "StandardScaler + LogisticRegression",
+        "max_iter": 5000,
+        "solver": "lbfgs"
+      },
+      "Gaussian Naive Bayes": {
+        "estimator": "StandardScaler + GaussianNB",
+        "var_smoothing": 1e-09
+      },
+      "SVC": {
+        "estimator": "StandardScaler + SVC",
+        "kernel": "rbf",
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      "MLP Neural Network": {
+        "estimator": "StandardScaler + MLPClassifier",
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "activation": "relu",
+        "solver": "adam",
+        "max_iter": 800,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "n_iter_no_change": 25,
+        "random_state": 42
+      }
+    },
+    "simplicity_order": {
+      "Logistic Regression": 1,
+      "Gaussian Naive Bayes": 2,
+      "SVC": 3,
+      "MLP Neural Network": 4
+    },
+    "cv": {
+      "type": "RepeatedStratifiedKFold",
+      "n_splits": 5,
+      "n_repeats": 5,
+      "random_state": 42
+    },
+    "scoring": [
+      "accuracy",
+      "macro precision",
+      "macro recall",
+      "macro F1",
+      "per-class recall"
+    ],
+    "selection_rule": "simplest model within one approximate SE of highest mean macro-F1",
+    "mlp_seed_sensitivity_seeds": [
+      7,
+      21,
+      42,
+      84,
+      126
+    ],
+    "test_size": 0.2
+  },
+  "estimator_signature_sha256": "0c70df59418b81c04995a357db0c06bdb3804cb1f595b00d91e0ad9752c636d5",
+  "estimator_signature_matches_saved_artifact": true,
+  "source_dataset_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a",
+  "model_artifact_sha256": "b544c68756ac885270d17df8155bd3d4cd33052be6324820d4984d2b69e33fca",
+  "scikit_learn_version": "1.9.1",
+  "training_rows": 880,
+  "reserved_test_rows_counted_but_not_scored": 220,
+  "exact_duplicate_rows_after_validation": 0,
+  "cv_type": "RepeatedStratifiedKFold",
+  "n_splits": 5,
+  "n_repeats": 5,
+  "n_fits": 25,
+  "primary_metrics_are_per_repeat": true,
+  "metrics_mean_and_sample_sd_across_repeats": {
+    "model_log_loss": {
+      "mean": 0.29195899229869604,
+      "sample_sd": 0.011813941239107754
+    },
+    "prior_only_log_loss": {
+      "mean": 1.0984488167114295,
+      "sample_sd": 1.9229626863835638e-16
+    },
+    "model_brier_score_sum": {
+      "mean": 0.15628426182980165,
+      "sample_sd": 0.0045742993107675345
+    },
+    "prior_only_brier_score_sum": {
+      "mean": 0.6665579803719008,
+      "sample_sd": 0.0
+    },
+    "brier_skill_score_vs_prior": {
+      "mean": 0.7655353826195224,
+      "sample_sd": 0.006862567766746
+    },
+    "model_ranked_probability_score": {
+      "mean": 0.10949890908202511,
+      "sample_sd": 0.0036592136645571412
+    },
+    "prior_only_ranked_probability_score": {
+      "mean": 0.4471800748966942,
+      "sample_sd": 0.0
+    },
+    "mean_classwise_ece": {
+      "mean": 0.03979226177868498,
+      "sample_sd": 0.0020015544915127997
+    },
+    "top_label_ece": {
+      "mean": 0.06391425970237366,
+      "sample_sd": 0.0017756945682755377
+    },
+    "ece_low": {
+      "mean": 0.03753172214679841,
+      "sample_sd": 0.003995466303242401
+    },
+    "ece_medium": {
+      "mean": 0.03331432753724424,
+      "sample_sd": 0.0027618555353291063
+    },
+    "ece_high": {
+      "mean": 0.04853073565201229,
+      "sample_sd": 0.004925543473893425
+    }
+  },
+  "prior_only_baseline_definition": "Each CV fold predicts the class frequencies from its fit portion for all rows in that fold's validation portion.",
+  "multiclass_brier_definition": "Mean over rows of the sum across classes of squared errors between class scores and one-hot labels; lower is better.",
+  "brier_skill_score_definition": "1 - model Brier score / fold-prior baseline Brier score; positive indicates improvement over baseline.",
+  "ranked_probability_score_definition": "Ordinal RPS for Low < Medium < High: mean row-wise sum of squared cumulative-probability errors over K-1 boundaries; lower is better.",
+  "noise_floor_simulations": 1000,
+  "noise_floor_random_state": 20261025,
+  "observed_mean_classwise_ece_across_repeats": 0.03979226177868498,
+  "simulated_mean_classwise_ece_95th_percentile": 0.017832788642324657,
+  "classwise_ece_noise_floor_decision": "ABOVE_SIMULATED_NOISE_FLOOR",
+  "observed_mean_top_label_ece_across_repeats": 0.06391425970237366,
+  "simulated_top_label_ece_95th_percentile": 0.01850543375147592,
+  "top_label_ece_above_noise_floor": true,
+  "predeclared_decision_rule": "If observed mean classwise ECE exceeds the simulated 95th percentile, flag possible excess miscalibration. If not, this is not proof of calibration. Keep app scores labelled as model-estimated scores, not validated real-world likelihoods, until independent calibration evidence exists.",
+  "averaged_oof_scores_are_display_only": true,
+  "mean_single_repeat_log_loss": 0.29195899229869604,
+  "averaged_oof_score_log_loss_display_diagnostic_only": 0.2772747704137136,
+  "mean_repeat_minus_averaged_score_log_loss": 0.014684221884982418,
+  "all_fold_fits_had_no_convergence_warning": true,
+  "reliability_bins": 10,
+  "wilson_interval_level": 0.95,
+  "output_sha256": {
+    "metrics_by_repeat.csv": "86c2bdc2195272cd6d069a561f86c69bce9ef29f5711d5a0ebfd5a9d43609fd1",
+    "reliability_by_class.csv": "4185e7b6f62b85dd2988b8fe0f58e7fb11d9baa112db22b1ee113b00763469ad",
+    "top_label_reliability.csv": "fcfa643cdf3cb9021e0796f8c62a514cd4f06450b43364a85eacc9ebdfb72119",
+    "calibration_noise_floor.csv": "2e946fe509566728af52536de4a342b0ba7cb934699378fa7f5ff99d40bf5856",
+    "oof_scores_averaged_for_display_only.csv": "aa8cb7e9be461c261a3f68e4290c1e5b7a8e3d44a30069376e0712550a245ad5",
+    "reliability_by_class.png": "91dcf32ffd8c198ab97673ad9738891e12c48b166852928df1f3501e792bbd5b",
+    "top_label_reliability.png": "5bceaf75dee641782d0dfac89059986a7c34249ae90e828be6a7417a53ab72e0"
+  },
+  "oof_log_loss": 0.29195899229869604,
+  "multiclass_brier_score_sum": 0.15628426182980165,
+  "mean_classwise_ece": 0.03979226177868498,
+  "reliability_csv_sha256": "4185e7b6f62b85dd2988b8fe0f58e7fb11d9baa112db22b1ee113b00763469ad",
+  "oof_scores_csv_sha256": "aa8cb7e9be461c261a3f68e4290c1e5b7a8e3d44a30069376e0712550a245ad5",
+  "note": "Training-only diagnostic. No held-out test prediction, final model retraining, or calibration correction. ECE simulation is a noise diagnostic, not proof of calibration. Scores are not validated real-world likelihoods or clinical measurements."
+}

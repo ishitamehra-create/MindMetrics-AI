@@ -1,0 +1,55 @@
+{
+  "dataset_rows_after_validation": 1100,
+  "training_rows": 880,
+  "reserved_test_rows": 220,
+  "target": "stress_level",
+  "feature_count": 20,
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "scikit_learn_version": "1.9.1",
+  "estimator_full_reference": "StandardScaler + LogisticRegression",
+  "single_feature_estimators": [
+    "StandardScaler + LogisticRegression",
+    "Quantile KBinsDiscretizer + LogisticRegression"
+  ],
+  "target_labels": {
+    "0": "Low",
+    "1": "Medium",
+    "2": "High"
+  },
+  "source_dataset_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a",
+  "train_class_counts": {
+    "0": 299,
+    "1": 286,
+    "2": 295
+  },
+  "train_class_imbalance_ratio": 1.0455,
+  "duplicate_rows_after_cleaning": 0,
+  "identical_rows_across_train_test": 0,
+  "thresholds": {
+    "absolute_macro_f1": 0.9,
+    "absolute_spearman_correlation": 0.9,
+    "reference_fraction": 0.9,
+    "minimum_reference_lift": 0.05,
+    "minimum_feature_lift": 0.05
+  },
+  "baseline_macro_f1": 0.1690683976439476,
+  "full_feature_reference_macro_f1": 0.8773944846280258,
+  "test_set_used_for_performance_scoring": false,
+  "test_set_used_for_integrity_checks": true,
+  "non_monotonic_control": {
+    "linear_macro_f1": 0.2760643107032763,
+    "binned_macro_f1": 0.9914134626808078,
+    "passed": true
+  },
+  "notes": [
+    "Correlation and performance flags require manual review.",
+    "No real project features are automatically removed.",
+    "The reserved test set is not used for screening scores.",
+    "Drop-top-k results do not prove that leakage is absent.",
+    "Synthetic controls are diagnostics, not project findings."
+  ]
+}

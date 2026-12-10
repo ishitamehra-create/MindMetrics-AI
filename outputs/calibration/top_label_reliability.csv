@@ -1,0 +1,11 @@
+score_source,bin_index,bin_lower,bin_upper,count,correct_count,mean_top_score,observed_accuracy,wilson95_low,wilson95_high,absolute_gap
+repeat_averaged_oof_display_only,0,0,0.1,0,0,,,,,
+repeat_averaged_oof_display_only,1,0.1,0.2,0,0,,,,,
+repeat_averaged_oof_display_only,2,0.2,0.3,0,0,,,,,
+repeat_averaged_oof_display_only,3,0.3,0.4,4,1,0.3843763287,0.25,0.04558726081,0.6993581574,0.1343763287
+repeat_averaged_oof_display_only,4,0.4,0.5,29,13,0.4615077468,0.4482758621,0.2841316802,0.6245203679,0.01323188476
+repeat_averaged_oof_display_only,5,0.5,0.6,30,5,0.5538409817,0.1666666667,0.07336542372,0.3356435051,0.387174315
+repeat_averaged_oof_display_only,6,0.6,0.7,40,14,0.6474438309,0.35,0.2213452887,0.5049411916,0.2974438309
+repeat_averaged_oof_display_only,7,0.7,0.8,33,12,0.7618247167,0.3636363636,0.2218717824,0.533838217,0.398188353
+repeat_averaged_oof_display_only,8,0.8,0.9,17,6,0.8417322318,0.3529411765,0.173097204,0.5869963651,0.4887910554
+repeat_averaged_oof_display_only,9,0.9,1,727,724,0.979792817,0.9958734525,0.9879384413,0.9985956302,0.01608063554

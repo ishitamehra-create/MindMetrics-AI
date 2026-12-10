@@ -1,0 +1,24 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+
+# Logs
+*.log
+outputs/app_errors.log
+
+# Local backups
+app_before_ui_update.py
+updated_app.py
+
+# Unnecessary archives
+logo.zip
+MindMetrics_Project_Evidence.zip
+
+# Editor files
+.vscode/

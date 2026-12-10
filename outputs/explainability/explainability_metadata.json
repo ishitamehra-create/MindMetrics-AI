@@ -1,0 +1,63 @@
+{
+  "selected_model": "Logistic Regression",
+  "source_dataset_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a",
+  "protocol_sha256": "e65da6e57e08c4863fe547bb6a6a957afe66dfd285564f97759b52323b3f4616",
+  "model_artifact_sha256": "b544c68756ac885270d17df8155bd3d4cd33052be6324820d4984d2b69e33fca",
+  "scikit_learn_version": "1.9.1",
+  "shap_version": "0.54.1",
+  "target_column": "stress_level",
+  "class_order": [
+    {
+      "code": 0,
+      "label": "Low"
+    },
+    {
+      "code": 1,
+      "label": "Medium"
+    },
+    {
+      "code": 2,
+      "label": "High"
+    }
+  ],
+  "global_importance_data_source": "reserved test input rows, post-hoc after final evaluation; not used for model selection",
+  "global_explained_rows": 220,
+  "background_rows_from_training_set": 880,
+  "background_sampling_seed": null,
+  "max_abs_scaled_training_background_mean": 1.6653345369377348e-16,
+  "training_additivity_validation_rows": 200,
+  "max_training_additivity_error": 1.7763568394002505e-15,
+  "max_test_additivity_error": 1.7763568394002505e-15,
+  "local_contrast_additivity_error": 0.0,
+  "actual_stress_code": 0,
+  "actual_stress_label": "Low",
+  "predicted_stress_code": 0,
+  "predicted_stress_label": "Low",
+  "runner_up_stress_code": 1,
+  "runner_up_stress_label": "Medium",
+  "shap_output_space": "class-specific raw Logistic Regression decision scores, not probabilities",
+  "feature_dependence_assumption": "Independent masker; correlated features may share or shift attribution",
+  "test_data_used_for_metrics_or_selection_by_this_script": false,
+  "test_data_used_for_posthoc_explanations": true,
+  "artifact_sha256": {
+    "shap_global_importance.csv": "6b03799268450fa1d1b8cf8927f5d7a297678ef5d44a4510e9ee6aab5ddd677f",
+    "shap_global_bar.png": "09bb03ed9f5559e603adcb347fb0092cc50c739b9f64018af8096adf2b31c196",
+    "shap_summary_low.png": "d0ea9282c1114176a4fb131165da4408946bfdd1ccb01b1c41fb35ec79cb28ea",
+    "shap_summary_medium.png": "0f6bec7cd31f71990ac80795e0ef75a46987a384bcdb1da2a4a6f7674ab909d6",
+    "shap_summary_high.png": "245ef869fd38f3747a80ecbf80b0ce4769a634496c61a118ecb3e96add823399",
+    "shap_local_example.csv": "9d47af67a9245f8eb5ce3fa698b8b17d4c67ec200a05b482848ce3bb8526ec63",
+    "shap_local_contrast.csv": "d237a2fc4c1ac41c8e300ac08009e1d057b6b9609ec8bb156d2bcca84b13aea5",
+    "shap_local_contrast.png": "575f0b1aef1ed04874dafd119bd5a292cda5f08003d4ccbc9f992771b7a7dea6",
+    "shap_local_waterfall.png": "0228ba01e8e7f4e157d149f8170a9dfd0fe8583ec03b97da5d36fdfb2ccfa036"
+  },
+  "provenance_verified": true,
+  "notes": [
+    "This script does not train, tune, or select the model.",
+    "Global importance is computed over held-out test input rows post-hoc, for interpretation only.",
+    "SHAP values are score contributions, not probability points.",
+    "SHAP contributions do not establish causation or clinical validity.",
+    "The input features may be correlated; Independent masking can redistribute their attribution."
+  ]
+}

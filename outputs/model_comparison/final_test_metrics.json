@@ -1,0 +1,51 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_method": "repeated training CV + one-SE simplicity rule",
+  "test_metrics": {
+    "n_test": 220,
+    "accuracy": 0.8818181818181818,
+    "macro_precision": 0.8818338886832038,
+    "macro_recall": 0.8821321321321322,
+    "macro_f1": 0.8819553543691475,
+    "quadratic_weighted_kappa": 0.7796610169491526,
+    "mean_absolute_error_on_codes": 0.17727272727272728,
+    "two_step_errors_low_high": 13,
+    "accuracy_ci95_low": 0.8363636363636363,
+    "accuracy_ci95_high": 0.9227272727272727,
+    "macro_f1_ci95_low": 0.8362985425481431,
+    "macro_f1_ci95_high": 0.9207602727024428
+  },
+  "test_per_class_recall": {
+    "Low": 0.8513513513513513,
+    "Medium": 0.9166666666666666,
+    "High": 0.8783783783783784
+  },
+  "class_order": [
+    {
+      "code": 0,
+      "name": "Low"
+    },
+    {
+      "code": 1,
+      "name": "Medium"
+    },
+    {
+      "code": 2,
+      "name": "High"
+    }
+  ],
+  "limitations": [
+    "Bootstrap intervals are conditional on this test set's predictions.",
+    "Test data must not be used to tune or choose models.",
+    "Stress-level codes are treated as ordinal only for error summaries.",
+    "This is not a clinical diagnostic tool."
+  ],
+  "source_dataset_sha256": "14a45e92708b0c063ad4ab04563aa8fd4e3fc27157fd282e1c0658dc5161faed",
+  "train_indices_sha256": "95bdb3f8489920de4cfe2a330ec93880b2052a35946eabd490d578b1d491a382",
+  "test_indices_sha256": "66e82e3f50e1abca8aa02ee7c77444b730309ce02c00db9e79972d2ac315401a",
+  "protocol_sha256": "e65da6e57e08c4863fe547bb6a6a957afe66dfd285564f97759b52323b3f4616",
+  "model_artifact_sha256": "b544c68756ac885270d17df8155bd3d4cd33052be6324820d4984d2b69e33fca",
+  "scikit_learn_version": "1.9.1",
+  "provenance_sealed_at_utc": "2026-10-24T04:56:06.304505+00:00",
+  "artifact_hash_note": "Artifact hash was attached after the original final evaluation. The saved pipeline was checked to reproduce the saved test predictions; test metrics were not recalculated during sealing."
+}

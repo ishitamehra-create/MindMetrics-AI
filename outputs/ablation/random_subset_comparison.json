@@ -1,0 +1,12 @@
+{
+  "selected_model": "Logistic Regression",
+  "selected_group_name": "Selected health/psychological indicators",
+  "selected_group_size": 8,
+  "observed_macro_f1_drop_when_group_removed": 0.017131736914040147,
+  "observed_group_drop_percentile_among_random_drops": 100.0,
+  "random_drop_p05": -0.008209438601997004,
+  "random_drop_median": 0.0022723515928725346,
+  "random_drop_p95": 0.012693523605231892,
+  "random_subset_draws": 100,
+  "rule": "Observed group-removal drop above the random-drop 95th percentile is noteworthy descriptively, not confirmatory. The group was chosen after initial screening and was not preregistered."
+}
