@@ -110,6 +110,20 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## 📸 Project Screenshots
+
+### 1. Opening Page
+![Opening Page](OpeningPage.png)
+
+### 2. Student Stress Prediction
+![Student Prediction](studentPrediction.png)
+
+### 3. Model Performance
+![Model Performance](ModelPerformance.png)
+
+### 4. Explainable AI - SHAP Analysis
+![SHAP Analysis](analysis.png)
+
 ## 👩‍💻 Project Team
 
 **Ishita Mehra**  
